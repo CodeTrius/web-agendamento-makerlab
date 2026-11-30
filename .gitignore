@@ -1,0 +1,17 @@
+# dependências
+/node_modules
+
+# build
+/dist/
+/.wrangler/
+*.tsbuildinfo
+
+# env (o .dev.vars guarda segredos locais do Wrangler)
+.env*
+!.env.example
+.dev.vars
+
+# sistema
+.DS_Store
+npm-debug.log*
+.npm-cache/

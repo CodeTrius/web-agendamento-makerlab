@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "makerlab-agenda",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2025-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    // O front-end e uma SPA: rota desconhecida devolve index.html para o
+    // roteador do React resolver, em vez de um 404 do Worker.
+    "not_found_handling": "single-page-application",
+    // Sem isto, o fallback de SPA acima responderia index.html tambem para
+    // /api/*, e a API nunca seria alcancada.
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "makerlab-db",
+      // Preencha com o id devolvido por: wrangler d1 create makerlab-db
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "vars": {
+    "LAB_TIMEZONE": "America/Sao_Paulo"
+  }
+}
